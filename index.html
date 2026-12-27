@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 寒假熊本 6 天 5 夜親子自駕・優化互動總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --accent: #eff6ff;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #ea580c;
+      --chart-5: #16a34a;
+      --chart-6: #db2777;
+    }
+    html.dark {
+      --background: #0f172a;
+      --content: #1e293b;
+      --card: #1e293b;
+      --sidebar: #0f172a;
+      --border: #334155;
+      --card-border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e3a8a;
+      --link: #60a5fa;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #22d3ee;
+      --chart-3: #a78bfa;
+      --chart-4: #fb923c;
+      --chart-5: #4ade80;
+      --chart-6: #f472b6;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .tab-btn[data-active="true"],
+    .day-btn[data-active="true"],
+    .plan-btn[data-active="true"],
+    .filter-btn[data-active="true"],
+    .map-mode-btn[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .stop-card[data-selected="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">2027/01/30 (六) – 02/04 (四)</span>
+            <span class="px-2.5 py-0.5 rounded-full font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">2 大 1 小／青少年・自駕</span>
+            <span class="px-2.5 py-0.5 rounded-full font-medium border border-[var(--border)] text-[var(--muted-foreground)]">住宿地點不變</span>
+            <button id="theme-toggle-btn" onclick="toggleTheme()" class="px-2.5 py-0.5 rounded-full font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">🌙 深色模式</button>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            2027 寒假熊本自由行・優化互動總覽
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            整合每日路線互動地圖與 Google Maps 一鍵自駕導航，輕鬆檢視每天的順路動線與造訪地點。
+          </p>
+        </div>
+
+        <!-- Plan A/B Switcher -->
+        <div class="shrink-0 bg-[var(--background)] border border-[var(--border)] rounded-xl p-1.5 flex flex-col gap-1.5">
+          <div class="text-xs font-medium text-[var(--muted-foreground)] px-1.5">2/3 (三) 行程模式切換：</div>
+          <div class="grid grid-cols-2 gap-1">
+            <button id="btn-plan-A" data-active="true" onclick="setPlan('A')"
+              class="plan-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer text-[var(--foreground)]">
+              方案 A・純熊本輕鬆版
+            </button>
+            <button id="btn-plan-B" data-active="false" onclick="setPlan('B')"
+              class="plan-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer text-[var(--foreground)]">
+              方案 B・含佐賀久留米
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--border)]">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">1/30 溫泉宿（已刷卡）</div>
+          <div class="text-sm font-semibold mt-0.5 truncate">山荘華柚（小國町）</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">¥126,000・1 泊 2 食</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">1/31–2/4 市區宿（4晚）</div>
+          <div class="text-sm font-semibold mt-0.5 truncate">御宿 野乃熊本（下通）</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">¥139,160・停車先着順</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">長部田海床路最佳夕陽</div>
+          <div class="text-sm font-semibold mt-0.5 text-[var(--primary)]">2/2 (二) 17:50</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">滿潮 17:55 (270cm) 重合</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">目前方案估計總車程</div>
+          <div id="kpi-drive" class="text-sm font-semibold mt-0.5 text-[var(--success)]">約 8.5 小時（輕鬆）</div>
+          <div id="kpi-drive-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">免跨縣折返・不趕路</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pb-1" role="tablist">
+      <button onclick="setMainTab('itinerary')" id="tab-itinerary" data-active="true"
+        class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors">
+        🗺️ 每日路線＆地圖
+      </button>
+      <button onclick="setMainTab('alerts')" id="tab-alerts" data-active="false"
+        class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors">
+        🚨 防呆避雷 (5)
+      </button>
+      <button onclick="setMainTab('tides')" id="tab-tides" data-active="false"
+        class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors">
+        🌊 潮汐＆公休實查
+      </button>
+      <button onclick="setMainTab('dining')" id="tab-dining" data-active="false"
+        class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors">
+        🍽️ 美食口袋配對
+      </button>
+      <button onclick="setMainTab('checklist')" id="tab-checklist" data-active="false"
+        class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors">
+        ✅ 行前待辦＆退稅
+      </button>
+    </nav>
+
+    <!-- SECTION 1: ITINERARY + INTERACTIVE ROUTE MAP -->
+    <section id="sec-itinerary" class="space-y-4">
+      <!-- Day Selector -->
+      <div class="flex gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pb-1" id="day-tabs"></div>
+
+      <!-- Interactive Route Map Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div class="space-y-0.5">
+            <h2 id="map-title" class="text-sm sm:text-base font-bold">📍 當日互動路線地圖（依實際經緯度繪製）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">點擊地圖上的編號圓點可同步高亮下方行程卡片，或一鍵開啟 Google Maps 完整自駕路線。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+              <button id="btn-map-day" data-active="true" onclick="setMapMode('day')"
+                class="map-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors">
+                當日聚焦
+              </button>
+              <button id="btn-map-all" data-active="false" onclick="setMapMode('all')"
+                class="map-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors">
+                全 6 天總覽
+              </button>
+            </div>
+            <a id="gmaps-day-route-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity no-underline">
+              🗺️ 在 Google Maps 開啟當日完整路線 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- SVG Map Container -->
+        <div id="route-map-container" class="w-full overflow-x-auto bg-[var(--background)] border border-[var(--border)] rounded-xl p-2"></div>
+
+        <!-- Selected Stop Quick Bar -->
+        <div id="map-selected-bar" class="hidden bg-[var(--background)] border border-[var(--primary)] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs"></div>
+      </div>
+
+      <!-- Active Day Timeline Content -->
+      <div id="day-detail" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 2: ALERTS & COMPARISON -->
+    <section id="sec-alerts" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base sm:text-lg font-bold">5 大防呆避雷重點（出發前必看）</h2>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">已對照 2027 實際日曆與官方資訊</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-[var(--background)] border-l-4 border-l-[var(--error)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--error)]">1. 租車預約編號有「兩組不同號碼」</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">高風險</span>
+            </div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              原檔 1/30 行程欄寫 <code class="px-1 py-0.5 rounded bg-[var(--card)] font-mono">RC1246••••5791</code>，但 Line 接駁範本寫 <code class="px-1 py-0.5 rounded bg-[var(--card)] font-mono">RC3246••••4417</code>。請務必核對樂天確認信，統一正確編號再出發！
+            </p>
+          </div>
+
+          <div class="bg-[var(--background)] border-l-4 border-l-[var(--warning)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--warning)]">2. 軽自動車（K-car）空間與山路馬力</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">行前評估</span>
+            </div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              2 大 1 小/青少年若帶 3 件 24–29 吋托運行李＋戰利品，K-car 後車廂幾乎放不下，且冬季滿載爬小國町／阿蘇山路吃力。建議評估升級 <strong>Compact 小車（Fit / Yaris 含雪胎）</strong>，或精簡為 2 大 1 登機箱。
+            </p>
+          </div>
+
+          <div class="bg-[var(--background)] border-l-4 border-l-[var(--warning)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--warning)]">3. 阿蘇赤牛公休＆「やま康」2 月冬休</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">已透過調日化解</span>
+            </div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              <strong>阿蘇はなびし 週二公休</strong>，原訂 2/2 (二) 去會撲空！另 <strong>やま康 官網明註「2 月有冬季長期休業」</strong>。我們將阿蘇調到 <strong>2/1 (一)</strong>，就算 やま康 冬休，はなびし 與 ごとう屋 都有開！
+            </p>
+          </div>
+
+          <div class="bg-[var(--background)] border-l-4 border-l-[var(--primary)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--primary)]">4. 竹庵位置在小國町、田子山需爬坡</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">省時省力</span>
+            </div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              <strong>蕎麦屋 竹庵</strong>就在 1/30 飯店「山荘華柚」旁 2 分鐘，移到 1/31 退房後吃省 1 小時車程！<strong>田子山展望所</strong>禁止開車上山需徒步來回 40–60 分且山頂餐廳已歇業，改去車可直達的<strong>大觀峰</strong>更輕鬆。
+            </p>
+          </div>
+
+          <div class="bg-[var(--background)] border-l-4 border-l-[var(--error)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 md:col-span-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--error)]">5. 2/4 (四) 平日通勤尖峰還車＋退稅趕 11:45 班機</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">務必提早出門</span>
+            </div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              原訂 08:30 退房、09:30 還車太緊繃！週四 08:00–09:00 熊本市區往益城／空港常塞車（可能拉長至 60–70 分），加上加油、驗車、接駁 10–15 分，且熊本空港須<strong>先掃 TaxRefund Kiosk 再排隊托運</strong>（10:45 關櫃）。建議 <strong>07:45–08:00 退房出發</strong>，確保 09:15 前抵達航廈。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Before vs After Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold">原版 vs 優化版・每日動線對照</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[580px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-2 font-semibold">日期</th>
+                <th class="py-2.5 px-2 font-semibold">原版安排（痛點）</th>
+                <th class="py-2.5 px-2 font-semibold">優化後安排（順路解方）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2.5 px-2 font-semibold whitespace-nowrap">1/30 (六)</td>
+                <td class="py-2.5 px-2 text-[var(--muted-foreground)]">早班機＋燒肉＋中間順遊小國景點，恐趕不及享受 ¥126,000 溫泉</td>
+                <td class="py-2.5 px-2">吃大津 LIEBE 燒肉後 <strong>14:45 直奔山荘華柚</strong>，充分享受露天風呂與 21:00 熄燈前貸切湯</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-2 font-semibold whitespace-nowrap">1/31 (日)</td>
+                <td class="py-2.5 px-2 text-[var(--muted-foreground)]">退房直接殺去南區ぐるぐる本店又折回大津索隆、櫻町、下通</td>
+                <td class="py-2.5 px-2"><strong>小國町精華（北里館＋鍋ヶ滝＋竹庵）</strong>→ 沿國道 57 順路下山經 <strong>索隆像 → 菊陽動漫店</strong> → 16:30 入住卡車位</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-2 font-semibold whitespace-nowrap">2/1 (一)</td>
+                <td class="py-2.5 px-2 text-[var(--error)]">南下八代 → 北上佐賀吉野ヶ里＆久留米 → 又折返南邊宇土半島（大折返！）</td>
+                <td class="py-2.5 px-2 text-[var(--success)] font-medium">調為「阿蘇巡禮一日遊」：大觀峰 → 阿蘇神社＆阿蘇はなびし（避開週二休！）→ 上色見 → 南阿蘇</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-2 font-semibold whitespace-nowrap">2/2 (二)</td>
+                <td class="py-2.5 px-2 text-[var(--error)]">阿蘇日景點過滿、阿蘇はなびし週二公休、又混入小國町竹庵</td>
+                <td class="py-2.5 px-2 text-[var(--success)] font-medium">調為「南區＆宇土半島」：八代熊本熊港（避開週三休）→ 永尾劍神社 → <strong>長部田海床路 17:55 滿潮×日落</strong></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-2 font-semibold whitespace-nowrap">2/3 (三)</td>
+                <td class="py-2.5 px-2 text-[var(--muted-foreground)]">城彩苑＋光の森＋玉名拉麵＋多個分散美食口袋名單</td>
+                <td class="py-2.5 px-2"><strong>方案 A</strong>：城彩苑＋AMU/櫻町/光の森輕鬆大採買（週三全開）<br/><strong>方案 B</strong>：獨立北上佐賀吉野ヶ里＋久留米びっくり亭＋玉名拉麵</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-2 font-semibold whitespace-nowrap">2/4 (四)</td>
+                <td class="py-2.5 px-2 text-[var(--warning)]">08:30 退房 → 09:30 還車，週四通勤尖峰＋退稅恐趕不及</td>
+                <td class="py-2.5 px-2">提早至 <strong>07:45–08:00 出發</strong> → 08:50 還車 → 09:15 抵空港先掃退稅機再托運</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TIDES & CLOSED DAYS -->
+    <section id="sec-tides" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">2027/2/1 – 2/3 有明海（三角港）潮位與日落實查</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">資料來源：日本氣象廳 2027 推算潮位（三角港）＆ 國立天文台熊本市日落時刻</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] self-start">
+            ★ 2/2 (二) 17:55 滿潮 × 17:50 日落完美重合
+          </span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 680 230" class="w-full min-w-[540px] h-auto" role="img" aria-label="2027年2月1日至3日三角港潮位曲線圖">
+            <line x1="55" y1="30" x2="650" y2="30" stroke="var(--border)" stroke-dasharray="3 3" />
+            <line x1="55" y1="80" x2="650" y2="80" stroke="var(--border)" stroke-dasharray="3 3" />
+            <line x1="55" y1="130" x2="650" y2="130" stroke="var(--border)" stroke-dasharray="3 3" />
+            <line x1="55" y1="180" x2="650" y2="180" stroke="var(--border)" />
+            <text x="48" y="34" text-anchor="end" font-size="12" fill="var(--muted-foreground)">350cm</text>
+            <text x="48" y="84" text-anchor="end" font-size="12" fill="var(--muted-foreground)">250cm</text>
+            <text x="48" y="134" text-anchor="end" font-size="12" fill="var(--muted-foreground)">150cm</text>
+            <text x="48" y="184" text-anchor="end" font-size="12" fill="var(--muted-foreground)">50cm</text>
+            <text x="55" y="202" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">06:00</text>
+            <text x="174" y="202" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">09:00</text>
+            <text x="293" y="202" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">12:00</text>
+            <text x="412" y="202" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">15:00</text>
+            <text x="531" y="202" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">18:00</text>
+            <text x="650" y="202" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">21:00</text>
+
+            <rect x="494" y="25" width="52" height="155" fill="var(--warning)" opacity="0.14" rx="4" />
+            <line x1="524" y1="22" x2="524" y2="180" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="524" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--warning)">日落 ~17:50</text>
+
+            <path d="M 55 80 C 120 90, 180 107, 251 107 C 330 107, 390 76, 466 76 C 530 76, 595 110, 650 135"
+              fill="none" stroke="var(--chart-2)" stroke-width="2.5" opacity="0.7" />
+            <circle cx="466" cy="76" r="4.5" fill="var(--chart-2)" />
+
+            <path d="M 55 72 C 70 67, 89 67, 89 67 C 170 67, 230 116, 315 116 C 400 116, 460 70, 528 70 C 580 70, 615 90, 650 108"
+              fill="none" stroke="var(--primary)" stroke-width="3.5" />
+            <circle cx="528" cy="70" r="6" fill="var(--primary)" />
+            <text x="536" y="60" font-size="12" font-weight="bold" fill="var(--primary)">2/2 滿潮 17:55 (270cm)</text>
+
+            <path d="M 55 68 C 85 55, 121 55, 121 55 C 205 55, 265 128, 351 128 C 435 128, 505 58, 567 58 C 605 58, 630 68, 650 82"
+              fill="none" stroke="var(--chart-3)" stroke-width="2.5" stroke-dasharray="6 3" opacity="0.85" />
+            <circle cx="567" cy="58" r="4.5" fill="var(--chart-3)" />
+
+            <g transform="translate(65, 218)">
+              <line x1="0" y1="0" x2="18" y2="0" stroke="var(--chart-2)" stroke-width="2.5" />
+              <text x="24" y="4" font-size="12" fill="var(--foreground)">2/1 (一)</text>
+              <line x1="95" y1="0" x2="113" y2="0" stroke="var(--primary)" stroke-width="3.5" />
+              <text x="119" y="4" font-size="12" font-weight="bold" fill="var(--primary)">2/2 (二) 推薦去海床路</text>
+              <line x1="275" y1="0" x2="293" y2="0" stroke="var(--chart-3)" stroke-width="2.5" stroke-dasharray="5 2" />
+              <text x="299" y="4" font-size="12" fill="var(--foreground)">2/3 (三)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-[var(--primary)]">✅ 長部田海床路：2/2 (二) 17:00–17:55 絕佳！</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              17:55 滿潮（270cm）與 17:50 日落幾乎重疊，整條作業道路浸入海中、24 根電線桿浮在金黃海面上，超有《神隱少女》感！旁邊就是住吉海岸公園的<strong>海賊王吉貝爾銅像</strong>。海風極冷請務必帶防風外套。
+            </p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-[var(--warning)]">⚠️ 御輿來海岸：本次日期傍晚看不到沙紋干潟</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              御輿來海岸著名的「沙紋干潟＋夕陽」需要日落前後遇到 <strong>50cm 以下大乾潮</strong>（集中在 2 月中下旬～4 月）。2/1–2/3 傍晚都是滿潮（257–293cm），建議當作順路看海景展望台，重心放長部田海床路即可。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold">重點餐廳＆景點公休日對照表（已全面避雷）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[540px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2">店家／景點</th>
+                <th class="py-2 px-2">公休日／特殊提醒</th>
+                <th class="py-2 px-2">優化排定日</th>
+                <th class="py-2 px-2">狀態</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]" id="closed-day-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DINING -->
+    <section id="sec-dining" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">太太的美食口袋名單・順路配對總覽</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">按地理分區與公休日分類，附 Google Maps 單點連結。</p>
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar" id="dining-filters"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="dining-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CHECKLIST & TAX FREE -->
+    <section id="sec-checklist" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">行前必做防呆 Checklist（可點擊勾選）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">勾選進度會自動保存在你的瀏覽器中。</p>
+          </div>
+          <div class="text-xs font-semibold px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" id="checklist-progress">
+            0 / 0 完成
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+          <div id="checklist-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="space-y-2" id="checklist-items"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold">✈️ 2/4 熊本空港退稅 3 步驟提醒</h3>
+          <ol class="space-y-2 text-xs text-[var(--foreground)] list-decimal list-inside leading-relaxed">
+            <li><strong>先退稅，後托運行李</strong>：進國際線航廈後先找 2 台 <strong>TaxRefund Kiosk</strong>，不要先去排 Check-in！</li>
+            <li><strong>掃描護照看燈號</strong>：🟢 綠燈 3 秒過關可直接托運；🔴 紅燈由人員引導至海關查驗商品（這也是為何要 07:45 出門預留緩衝）。</li>
+            <li><strong>零食想先吃請分開結帳</strong>：同筆退稅若抽查少一項將整筆作廢。熊本機場<strong>無現金退稅</strong>，回國 6 個月內掃單據 QR Code 線上退刷即可。</li>
+          </ol>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold">📞 重要聯絡＆預約快查卡</h3>
+          <div class="space-y-2 text-xs">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+              <div class="font-semibold">スズキレンタカー 熊本空港店</div>
+              <div class="text-[var(--muted-foreground)]">TEL: 096-340-4139 ｜ Line: @681nqmoh ｜ 會合：P4 停車場販賣機旁</div>
+              <div class="text-[var(--error)] font-medium mt-0.5">⚠️ 待核對編號：RC1246••••5791 vs RC3246••••4417</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+              <div class="font-semibold">1/30 天空の湯屋 山荘華柚（予約番号 12••）</div>
+              <div class="text-[var(--muted-foreground)]">TEL: 050-2018-6450 ｜ 小國町北里 1511 ｜ 步道 21:00 熄燈</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+              <div class="font-semibold">1/31–2/4 御宿 野乃熊本（予約番号 RYa0••••x6）</div>
+              <div class="text-[var(--muted-foreground)]">TEL: 096-274-5489 ｜ 下通 2-2-20 ｜ 停車 32 位先着順 ¥1,500/晚</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let currentPlan = 'A';
+    let currentMainTab = 'itinerary';
+    let currentDayIndex = 0;
+    let currentMapMode = 'day'; // 'day' or 'all'
+    let selectedStopIdx = null;
+    let currentDiningFilter = '全部';
+
+    const DAY_COLORS = [
+      'var(--chart-1)',
+      'var(--chart-2)',
+      'var(--chart-3)',
+      'var(--chart-4)',
+      'var(--chart-5)',
+      'var(--chart-6)'
+    ];
+
+    function gmapsPlaceUrl(query) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+    }
+
+    function gmapsRouteUrl(stops) {
+      const pts = stops.filter(s => s.mapQuery);
+      if (pts.length === 0) return 'https://www.google.com/maps';
+      if (pts.length === 1) return gmapsPlaceUrl(pts[0].mapQuery);
+      const origin = encodeURIComponent(pts[0].mapQuery);
+      const dest = encodeURIComponent(pts[pts.length - 1].mapQuery);
+      const mid = pts.slice(1, -1).map(s => encodeURIComponent(s.mapQuery)).join('|');
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=driving`;
+      if (mid) url += `&waypoints=${mid}`;
+      return url;
+    }
+
+    const DAYS_BASE = [
+      {
+        date: '1/30 (六)',
+        short: 'Day 1',
+        title: '抵達熊本 → 大津燒肉 → 直奔山川溫泉',
+        region: '空港・大津・小國町',
+        hotel: '天空の湯屋 山荘華柚（已刷卡 ¥126,000）',
+        drive: '約 1 小時 30 分（59 km）',
+        tip: '今天凌晨 04:30 就出發，建議吃完燒肉直接進高價溫泉旅館，把小國町景點挪到隔天退房後輕鬆逛，以免錯過 21:00 熄燈前的免費露天貸切湯！',
+        stops: [
+          { time: '07:30–10:35', name: '星宇 JX846 抵達熊本空港', shortName: '熊本空港', tag: '航班', lat: 32.8373, lng: 130.8551, mapQuery: '阿蘇くまもと空港', desc: '座位 33D/33F，托運 23kg/件。前一日記得確認日月亭平安停車場預約。' },
+          { time: '11:00–11:45', name: 'スズキレンタカー 熊本空港店取車', shortName: 'スズキ租車', tag: '自駕', alert: true, lat: 32.8485, lng: 130.8380, mapQuery: 'スズキレンタカー 熊本空港店', desc: 'P4 停車場販賣機旁會合，用 Line (@681nqmoh) 通知派車。務必先核對正確預約編號與雪胎、ETC 卡！' },
+          { time: '12:00–13:20', name: '午餐：和牛燒肉 LIEBE 大津本店', shortName: 'LIEBE 燒肉', tag: '主選美食', lat: 32.8787, lng: 130.8691, mapQuery: '和牛焼肉 LIEBE 大津本店', desc: '距租車處僅 11 分鐘（週六 11:00–15:00 營業）。強烈建議事前線上預約以免週六排隊！備案：直接開到飯店旁吃「蕎麦屋 竹庵」。' },
+          { time: '15:00–', name: 'Check-in 天空の湯屋 山荘華柚', shortName: '山荘華柚', tag: '溫泉宿', lat: 33.1496, lng: 131.0878, mapQuery: '天空の湯屋 山荘華柚 小国町北里1511', desc: '經國道 212 號約 75 分鐘抵達。挑浴衣、預約晚餐 18:00 & 早餐 09:00。趁 21:00 熄燈前先泡「天空之湯／竹林之湯」免費貸切風呂！' }
+        ]
+      },
+      {
+        date: '1/31 (日)',
+        short: 'Day 2',
+        title: '小國町散策 → 竹庵 → 大津索隆＆菊陽 → 入住市區',
+        region: '小國町 → 菊陽 → 熊本市區',
+        hotel: '御宿 野乃熊本（下通・4晚 ¥139,160）',
+        drive: '約 1 小時 35 分（順路南下不折返）',
+        tip: '把原放 2/2 的「竹庵」移回今天（離飯店僅 2 分鐘！），再沿國道 57 號一路順路經過大津索隆像、菊陽動漫店，16:30 前抵達御宿野乃卡飯店內車位！',
+        stops: [
+          { time: '11:00', name: '山荘華柚 退房 → 北里柴三郎紀念館', shortName: '北里紀念館', tag: '景點', lat: 33.1476, lng: 131.0972, mapQuery: '北里柴三郎記念館', desc: '距旅館僅 3 分鐘！入館提供互動平板，親子友善，約 45–60 分鐘逛完。' },
+          { time: '11:50–12:35', name: '鍋ヶ滝公園（＋順路道之驛小國）', shortName: '鍋ヶ滝', tag: '瀑布', lat: 33.1337, lng: 131.0378, mapQuery: '鍋ヶ滝公園 熊本県小国町', desc: '距北里館約 10 分鐘。120 階步道注意冬季濕滑，建議事前上網購票。' },
+          { time: '12:45–13:40', name: '午餐：蕎麦屋 竹庵（小國町北里）', shortName: '蕎麦屋 竹庵', tag: '主選美食', lat: 33.1510, lng: 131.0905, mapQuery: '蕎麦屋 竹庵 熊本県阿蘇郡小国町北里2083-1', desc: '原行程放在 2/2 會多繞 1 小時，放今天離旅館只要 2 分鐘！竹ふえ監修蛋白霜蕎麥麵＋高級雞蛋吃到飽。' },
+          { time: '14:40–15:10', name: '大津中央公園（海賊王索隆銅像）', shortName: '索隆銅像', tag: '打卡', lat: 32.8794, lng: 130.8647, mapQuery: '大津中央公園 ロロノア・ゾロ像', desc: '下山往熊本市區必經路線！公園免費停車，正對面有 Direx 與 Daiso。' },
+          { time: '15:25–16:10', name: 'ぐるぐる倉庫 菊陽店', shortName: 'ぐるぐる菊陽', tag: '動漫二手', lat: 32.8634, lng: 130.8124, mapQuery: 'ぐるぐる倉庫 菊陽店', desc: '順路進市區前逛大型二手動漫與夾娃娃機店，旁邊就是 MEGA 唐吉訶德菊陽店。' },
+          { time: '16:30–21:30', name: '入住御宿 野乃熊本 → 步行逛下通＆晚餐', shortName: '御宿野乃熊本', tag: '住宿＆晚餐', alert: true, lat: 32.7995, lng: 130.7082, mapQuery: '天然温泉 肥後の湯 御宿 野乃熊本', desc: '館內僅 32 車位「先着順」¥1,500/晚。停好車後步行吃「勝烈亭 新市街本店」或「熊本屋台村」，21:30 吃飯店免費夜鳴拉麵！' }
+        ]
+      },
+      {
+        date: '2/1 (一)',
+        short: 'Day 3',
+        title: '阿蘇巡禮一日遊（由原 2/2 調換，完美避開公休！）',
+        region: '阿蘇北外輪山 → 阿蘇神社 → 南阿蘇',
+        hotel: '御宿 野乃熊本',
+        drive: '約 2 小時 45 分（環狀不走回頭路）',
+        tip: '將阿蘇調到週一 2/1 後，原本週二公休的「阿蘇はなびし」正常營業，就算「やま康」2 月冬休也完全不撲空！且週一車潮最少。',
+        stops: [
+          { time: '08:30', name: '御宿 野乃熊本 出發往阿蘇', shortName: '市區出發', tag: '出發', lat: 32.7995, lng: 130.7082, mapQuery: '御宿 野乃熊本', desc: '建議於飯店周邊或東區順路買早餐出發，不特地繞去南區星乃珈琲近見店。' },
+          { time: '09:45–10:30', name: '大觀峰展望台（推薦取代田子山）', shortName: '大觀峰', tag: '絕景', lat: 32.9896, lng: 131.0695, mapQuery: '大観峰 熊本県阿蘇市', desc: '車子直達停車場、平緩步道 5 分鐘眺望阿蘇五岳涅槃像全景。免去田子山冬季濕滑山路徒步來回 40–60 分鐘的體力消耗！' },
+          { time: '11:00–12:40', name: '阿蘇神社 ＋ 午餐：あか牛専門 阿蘇はなびし', shortName: '阿蘇神社/赤牛', tag: '主選美食', lat: 32.9480, lng: 131.1160, mapQuery: 'あか牛専門 阿蘇はなびし', desc: '週一 11:00–16:00 營業（完美避開週二公休！），免 10 點搶號碼牌。備案：ごとう屋門前町店／やま康（若確認 2 月無冬休）。' },
+          { time: '12:45–13:15', name: '甜點：阿蘇天然アイス', shortName: '阿蘇天然冰', tag: '甜點', lat: 32.9430, lng: 131.1235, mapQuery: '阿蘇天然アイス 熊本県阿蘇市', desc: '距阿蘇神社 5 分鐘（10:00–17:00，附 5 個車位），澤西牛奶手工天然冰淇淋。' },
+          { time: '13:45–14:45', name: '上色見熊野座神社', shortName: '上色見神社', tag: '秘境', lat: 32.8466, lng: 131.1790, mapQuery: '上色見熊野座神社', desc: '約 260–280 階青苔石階＋穿戶岩。冬季山林濕滑偏冷，務必穿防滑好走的鞋與保暖外套。' },
+          { time: '15:10–15:50', name: '道之驛 阿蘇望之鄉久木野', shortName: '阿蘇望之鄉', tag: '休憩', lat: 32.8256, lng: 131.0448, mapQuery: '道の駅 あそ望の郷くぎの', desc: '遠眺阿蘇五岳南側、買伴手禮與休息，17:00 天黑前下山。' },
+          { time: '18:00', name: '回程順路晚餐：勝烈亭 保田窪店 ／ 天丼 虎之介', shortName: '保田窪晚餐', tag: '主選美食', lat: 32.8118, lng: 130.7510, mapQuery: '勝烈亭 東バイパス保田窪店', desc: '兩家都在東區南阿蘇回市區沿線、免費好停車！備案：ゆず庵 熊本帯山店。吃完回飯店泡湯。' }
+        ]
+      },
+      {
+        date: '2/2 (二)',
+        short: 'Day 4',
+        title: '南區＆宇土半島海岸線（17:55 滿潮 × 日落黃金場！）',
+        region: '八代 → 宇城 → 宇土半島',
+        hotel: '御宿 野乃熊本',
+        drive: '約 2 小時 10 分（全在南側完全不折返）',
+        tip: '把原 2/1 的南半段獨立成今天！既避開八代熊本熊港「週三公休」，傍晚 17:55 滿潮（270cm）更與 17:50 日落完美重合，是 6 天裡長部田海床路最美的一天！',
+        stops: [
+          { time: '09:30', name: '御宿 野乃熊本 悠閒出發', shortName: '市區出發', tag: '輕鬆節奏', lat: 32.7995, lng: 130.7082, mapQuery: '御宿 野乃熊本', desc: '避開早高峰，經九州自動車道南下八代約 55 分鐘。' },
+          { time: '10:30–11:45', name: 'くまモンポート八代（熊本熊港八代）', shortName: '八代熊本熊港', tag: '親子必訪', alert: true, lat: 32.5175, lng: 130.5361, mapQuery: 'くまモンポート八代', desc: '週二開園（09:00–17:00，週三休）。84 隻熊本熊＋6 公尺巨像。註：2026/11 起為震後部分區域開放，出發前可再看官網。' },
+          { time: '12:30–14:45', name: '南區午餐 ＋ 選配：ぐるぐる倉庫 熊本本店', shortName: '南熊本/ぐるぐる', tag: '午餐＆逛街', lat: 32.7393, lng: 130.6746, mapQuery: 'ぐるぐる倉庫 熊本本店', desc: '⚠️ れんこん食堂週二公休！改吃勝烈亭南熊本店、ゆず庵西熊本店，或宇土在地海鮮。順路可補逛南高江大型二手動漫本店。' },
+          { time: '16:00–16:30', name: '永尾劍神社（不知火海上鳥居）', shortName: '永尾劍神社', tag: '海景神社', lat: 32.6461, lng: 130.6061, mapQuery: '永尾剱神社 熊本県宇城市', desc: '日落前順遊拍照，距離長部田海床路約 15–20 分鐘。' },
+          { time: '16:50–18:00', name: '長部田海床路 ＋ 住吉海岸公園（吉貝爾像）', shortName: '長部田海床路', tag: '黃金夕陽', lat: 32.7073, lng: 130.5858, mapQuery: '長部田海床路', desc: '★ 2027/2/2 滿潮 17:55 (270cm) × 日落 17:50！拍海中電線桿＋吉貝爾像。可順眺御輿來海岸（今日無干潟沙紋）。海風極強務必防風保暖！' },
+          { time: '18:45–', name: '市區晚餐：熊本屋台村 或 Mutsu五郎', shortName: '熊本屋台村', tag: '步行美食', lat: 32.8049, lng: 130.7102, mapQuery: '熊本屋台村', desc: '停回飯店步行吃熊本屋台村（週二開、週三休！）或預約 Mutsu五郎馬肉料理。' }
+        ]
+      },
+      null,
+      {
+        date: '2/4 (四)',
+        short: 'Day 6',
+        title: '提早出發還車 → 熊本空港退稅 → 平安返台',
+        region: '熊本市區 → 熊本空港',
+        hotel: '溫暖的家',
+        drive: '約 50–65 分鐘（含平日早尖峰緩衝）',
+        tip: '週四早上 08:00–09:00 往益城／空港方向容易通勤塞車，務必比原計畫提早 30–45 分鐘出門！',
+        stops: [
+          { time: '07:45–08:00', name: '御宿 野乃熊本 退房出發（已提早緩衝！）', shortName: '御宿野乃退房', tag: '關鍵調整', alert: true, lat: 32.7995, lng: 130.7082, mapQuery: '御宿 野乃熊本', desc: '原訂 08:30 出門太緊。提早至 07:45–08:00 出發，避開國道 57 號通勤大塞車風險。' },
+          { time: '08:45–09:10', name: '機場周邊加油 → スズキレンタカー 還車＆接駁', shortName: 'スズキ還車', tag: '還車', lat: 32.8485, lng: 130.8380, mapQuery: 'スズキレンタカー 熊本空港店', desc: '保留 10 分鐘加滿油、10 分鐘驗車、10–15 分鐘免費接駁車送回熊本空港國際線。' },
+          { time: '09:20–11:45', name: '熊本空港：先掃 TaxRefund 退稅 → 托運 → JX847 返台', shortName: '熊本空港返台', tag: '退稅＆航班', lat: 32.8373, lng: 130.8551, mapQuery: '阿蘇くまもと空港', desc: '記住口訣「先退稅、後托運」！10:45 關櫃前完成報到，逛新航廈免稅店，11:45 搭星宇 JX847 平安返家！' }
+        ]
+      }
+    ];
+
+    const DAY5_PLANS = {
+      A: {
+        date: '2/3 (三)',
+        short: 'Day 5',
+        title: '【方案 A】熊本城彩苑 ＋ 動漫＆商場大採買（輕鬆版）',
+        region: '熊本市區・熊本站・菊陽光の森',
+        hotel: '御宿 野乃熊本',
+        drive: '約 30–50 分鐘（市區步行＋短程自駕）',
+        tip: '週三是熊本最多景點公休的日子（八代熊港休、屋台村休、やま康休），留在市區逛「週三全數營業」的城彩苑、AMU PLAZA 與 ゆめタウン光の森最省心！',
+        stops: [
+          { time: '09:30–11:30', name: '櫻之馬場城彩苑（＋可選逛熊本城）', shortName: '城彩苑', tag: '文化＆小吃', lat: 32.8040, lng: 130.7032, mapQuery: '桜の馬場 城彩苑', desc: '從飯店步行或搭市電即達！必吃海膽可樂餅、芥末蓮藕、即時糰子，湧湧座可看 VR 歷史與體驗和服變裝。' },
+          { time: '11:45–13:00', name: '午餐：黑亭拉麵（下通店或櫻町 B1）', shortName: '黑亭拉麵', tag: '主選美食', lat: 32.8018, lng: 130.7073, mapQuery: '熊本ラーメン黒亭 下通店', desc: '熊本焦蒜豚骨代表（玉子入拉麵 ¥1,200），免遠赴玉名市！備案：AMU PLAZA 6F「廻る寿司めっけもん」。' },
+          { time: '13:15–15:30', name: '熊本站 AMU PLAZA（海賊王商店＆BicCamera）', shortName: 'AMU PLAZA', tag: '動漫＆電器', lat: 32.7900, lng: 130.6894, mapQuery: 'アミュプラザくまもと', desc: '6F ONE PIECE 麥わらストア熊本店、3 層樓 BicCamera 買電器（免稅）、頂樓 4 公尺巨型熊本熊！' },
+          { time: '15:45–18:00', name: 'ゆめタウン光の森 大採買', shortName: '光の森商場', tag: '商場購物', lat: 32.8588, lng: 130.7885, mapQuery: 'ゆめタウン光の森', desc: '開車 25 分鐘！156 家店：LOFT、3COINS+plus、GU、MUJI、HOBBY ZONE、ONE PIECE CARD GAME 官方店、萬代 350 台扭蛋店！' },
+          { time: '18:00–19:30', name: '最後一晚大餐：壽司虎 熊本菊陽店（或れんこん食堂）', shortName: '壽司虎菊陽', tag: '主選美食', lat: 32.8615, lng: 130.8075, mapQuery: '寿司虎 熊本菊陽店', desc: '逛完光の森就近吃壽司虎（17:00–20:00）；若回市區吃「れんこん食堂」（週三晚餐 18:00 起開，天草直送海鮮！）。順買石窯パン工房モワソン麵包。' }
+        ]
+      },
+      B: {
+        date: '2/3 (三)',
+        short: 'Day 5',
+        title: '【方案 B】北上佐賀吉野ヶ里 ＋ 久留米びっくり亭（跨縣專攻版）',
+        region: '佐賀吉野ヶ里 → 福岡久留米 → 熊本玉名',
+        hotel: '御宿 野乃熊本',
+        drive: '約 3 小時 45 分（來回約 215 km）',
+        tip: '若太太很想保留佐賀吉野ヶ里＆久留米びっくり亭，獨立成今天走九州自動車道最順！且玉名拉麵（桃苑／千龍）週三都有開。提醒：這天較早出門且市區購物需分散到前幾晚。',
+        stops: [
+          { time: '08:15', name: '御宿 野乃熊本 出發北上九州自動車道', shortName: '市區出發', tag: '長程移動', lat: 32.7995, lng: 130.7082, mapQuery: '御宿 野乃熊本', desc: '往佐賀吉野ヶ里歷史公園，車程約 1 小時 40 分（約 103 km）。' },
+          { time: '10:00–12:15', name: '吉野ヶ里歷史公園（佐賀縣）', shortName: '吉野ヶ里公園', tag: '歷史遺跡', lat: 33.3257, lng: 130.3863, mapQuery: '吉野ヶ里歴史公園', desc: '週三正常開園（09:00–17:00，2 月無休園日）。彌生時代大型環壕聚落與古代體驗，親子寓教於樂。' },
+          { time: '12:50–14:30', name: '午餐：びっくり亭本家 久留米店 ＋ 超市鞋店', shortName: '久留米びっくり亭', tag: '主選美食', lat: 33.2845, lng: 130.5256, mapQuery: 'びっくり亭本家 久留米店', desc: '博多高麗菜蒜香鐵板肉！順逛旁邊「ルミエール」折扣超市＆「シューズ愛ランド」平價鞋店。' },
+          { time: '15:45–17:00', name: '回程順路選項：玉名拉麵（桃苑／千龍）', shortName: '玉名拉麵', tag: '選配美食', lat: 32.9278, lng: 130.5568, mapQuery: '桃苑 熊本県玉名市', desc: '桃苑＆千龍週三皆有營業且附免費停車場！若還不餓可直接回市區。' },
+          { time: '17:30–20:30', name: '返回熊本市區（AMU／下通最後採買）', shortName: '回市區採買', tag: '市區收尾', lat: 32.7995, lng: 130.7082, mapQuery: '御宿 野乃熊本', desc: '在櫻町／AMU PLAZA（營業至 20:00）或下通藥妝店做最後免稅採買並整理行李。' }
+        ]
+      }
+    };
+
+    const CLOSED_DAYS_DATA = [
+      { name: '和牛燒肉 LIEBE 大津本店', rule: '週一公休（週末建議線上預約）', day: '1/30 (六)', ok: true },
+      { name: '蕎麦屋 竹庵（小國町）', rule: '全年無休 07:00–01:00（距山荘華柚 2 分）', day: '1/31 (日)', ok: true },
+      { name: '鍋ヶ滝公園', rule: '09:00–17:00（建議事前上網購票）', day: '1/31 (日)', ok: true },
+      { name: 'あか牛専門 阿蘇はなびし', rule: '⚠️ 週二公休（原 2/2 撲空 → 已調 2/1！）', day: '2/1 (一)', ok: true },
+      { name: '赤牛料理専門店 やま康', rule: '⚠️ 週三公休 ＋ 2 月常有冬季長期休業（出發前必查）', day: '2/1 (一) 備案', ok: false },
+      { name: 'くまモンポート八代', rule: '⚠️ 週三休園 ＋ 2026 震後部分區域開放', day: '2/2 (二)', ok: true },
+      { name: '熊本屋台村', rule: '⚠️ 週三公休（週日、一、二皆營業）', day: '1/31 或 2/2', ok: true },
+      { name: 'れんこん食堂（天草海鮮）', rule: '⚠️ 週二全日休、週三午餐休（週三晚餐有開）', day: '2/3 (三) 晚', ok: true },
+      { name: '勝烈亭（新市街／保田窪／南熊本）', rule: '無休 11:00–21:30', day: '1/31・2/1・2/2', ok: true },
+      { name: '壽司虎 熊本菊陽店', rule: '平日 11:30–14:00 / 17:00–20:00', day: '2/3 (三) 晚', ok: true },
+      { name: '石窯パン工房モワソン', rule: '週一公休（07:00–19:00）', day: '2/3 (三)', ok: true },
+      { name: '玉名拉麵 桃苑／千龍', rule: '兩家皆週二公休（方案 B 週三皆有開）', day: '2/3 方案 B', ok: true }
+    ];
+
+    const DINING_DATA = [
+      { name: '和牛燒肉 LIEBE 大津本店', area: '大津・小國', day: '1/30 (六) 午', role: '主選', tel: '096-294-2911', mapQuery: '和牛焼肉 LIEBE 大津本店', note: '牧場直營 A4-A5 黑毛和牛，午間 8 點和牛套餐 CP 值極高。週一休，週六務必先預約。' },
+      { name: '蕎麦屋 竹庵（竹ふえ監修）', area: '大津・小國', day: '1/31 (日) 午', role: '主選', tel: '小國町北里2083-1', mapQuery: '蕎麦屋 竹庵 熊本県阿蘇郡小国町北里2083-1', note: '距山荘華柚僅 2 分鐘！招牌蛋白霜蕎麥麵＋高級雞蛋吃到飽，07:00–01:00 營業。' },
+      { name: 'あか牛専門 阿蘇はなびし', area: '阿蘇', day: '2/1 (一) 午', role: '主選', tel: '0967-22-0896', mapQuery: 'あか牛専門 阿蘇はなびし', note: '阿蘇神社門前町，赤牛丼＆免費阿蘇漬物吧。週二公休，調到 2/1 完美吃到！' },
+      { name: '赤牛料理専門店 やま康', area: '阿蘇', day: '2/1 (一) 午', role: '備案', tel: '0967-62-0888', mapQuery: 'あか牛料理専門店 やま康 熊本県高森町', note: '近上色見熊野座神社，10:00 發號碼牌。⚠️ 週三休且 2 月有冬休，務必行前確認官網。' },
+      { name: '阿蘇天然アイス', area: '阿蘇', day: '2/1 (一) 甜點', role: '主選', tel: '0967-22-4840', mapQuery: '阿蘇天然アイス 熊本県阿蘇市', note: '距阿蘇神社 5 分鐘，小國澤西牛奶＋季節蔬果天然冰淇淋，對面有 5 個車位。' },
+      { name: '勝烈亭（新市街本店／保田窪店）', area: '熊本市區', day: '1/31 或 2/1 晚', role: '主選', tel: '096-234-7251', mapQuery: '勝烈亭 東バイパス保田窪店', note: '米其林推薦六白黑豬排！逛下通吃新市街本店（步行 3 分）；阿蘇回程吃保田窪店（好停車）。' },
+      { name: '天丼 虎之介', area: '熊本市區', day: '2/1 (一) 晚', role: '備案', tel: '096-285-6090', mapQuery: '熱々天ぷら 虎之介 熊本市中央区保田窪', note: '保田窪區，Tabelog 天婦羅百名店＋免費柚子醃魷魚，附免費停車場，阿蘇回程超順！' },
+      { name: '熊本屋台村', area: '熊本市區', day: '2/2 (二) 晚', role: '主選', tel: '城東町2-22', mapQuery: '熊本屋台村', note: '通町筋旁 20 攤屋台夜市，步行即達。⚠️ 週三公休，務必排在週日、一或二晚上！' },
+      { name: 'Mutsu五郎（馬肉料理）', area: '熊本市區', day: '2/2 或 2/3 晚', role: '備案', tel: '096-356-6256', mapQuery: 'むつ五郎 熊本市中央区花畑町', note: '花畑町步行即達，頂級霜降馬刺＆炭烤馬肉串（17:30–23:00，每人小菜費 ¥500）。' },
+      { name: '黑亭拉麵（下通／櫻町店）', area: '熊本市區', day: '2/3 (三) 午', role: '主選', tel: '096-321-6202', mapQuery: '熊本ラーメン黒亭 下通店', note: '焦蒜豚骨＋雙蛋黃拉麵，就在飯店附近或櫻町 B1，不必特地開車去玉名。' },
+      { name: '壽司虎 熊本菊陽店', area: '菊陽・光の森', day: '2/3 (三) 晚', role: '主選', tel: '096-213-5858', mapQuery: '寿司虎 熊本菊陽店', note: '4.3 星人氣迴轉壽司，逛完 ゆめタウン光の森 順路吃（17:00–20:00）。' },
+      { name: 'れんこん食堂', area: '熊本市區', day: '2/3 (三) 晚', role: '備案', tel: '096-371-3914', mapQuery: 'れんこん食堂 熊本', note: '天草直送新鮮海鮮！⚠️ 週二全日休、週三午餐休，週三晚餐 18:00 起有開。' },
+      { name: 'びっくり亭本家 久留米店', area: '跨縣・方案B', day: '2/3 (三) 午', role: '方案 B', tel: '久留米店', mapQuery: 'びっくり亭本家 久留米店', note: '博多 B 級美食高麗菜蒜香鐵板肉。若走方案 B 北上吉野ヶ里時順路享用。' }
+    ];
+
+    const CHECKLIST_DATA = [
+      { id: 'c1', priority: '必做', text: '【最高優先】核對樂天租車確認信：釐清預約編號是 RC1246••••5791 還是 RC3246••••4417，並更新 Line 接駁範本。' },
+      { id: 'c2', priority: '必做', text: '評估租車車型：確認 3 人冬季行李箱尺寸，決定維持軽自動車（精簡行李）或升級 Compact 普通小車（含雪胎）。' },
+      { id: 'c3', priority: '預約', text: '線上預約 1/30 (六) 午餐「和牛燒肉 LIEBE 大津本店」（避免週六中午現場久候影響進溫泉旅館時間）。' },
+      { id: 'c4', priority: '預約', text: '預約桃園機場外圍「日月亭平安停車場」（04:30 入場）。' },
+      { id: 'c5', priority: '預約', text: '出發前 1–2 週上網確認「鍋ヶ滝公園」入園購票與冬季開放狀態。' },
+      { id: 'c6', priority: '查核', text: '出發前 1 週查「やま康」官網/IG（確認 2027/2 月冬休日期）＆「くまモンポート八代」最新震後開放區域。' },
+      { id: 'c7', priority: '預約', text: '若決定吃「Mutsu五郎」馬肉料理，建議提前 1–2 週訂位。' },
+      { id: 'c8', priority: '裝備', text: '打包防風保暖外套（2/2 長部田海床路海風極冷）＆防滑鞋（鍋ヶ滝 120 階、上色見熊野座神社 260 階冬季濕滑）。' },
+      { id: 'c9', priority: '退稅', text: '日本購物時「想在當地先吃的零食」務必分開結帳；2/4 提早 07:45 退房，到機場先掃 TaxRefund 機器再托運行李。' }
+    ];
+
+    function setPlan(plan) {
+      currentPlan = plan;
+      document.getElementById('btn-plan-A').dataset.active = (plan === 'A');
+      document.getElementById('btn-plan-B').dataset.active = (plan === 'B');
+      const kpiDrive = document.getElementById('kpi-drive');
+      const kpiSub = document.getElementById('kpi-drive-sub');
+      if (plan === 'A') {
+        kpiDrive.textContent = '約 8.5 小時（輕鬆）';
+        kpiDrive.className = 'text-sm font-semibold mt-0.5 text-[var(--success)]';
+        kpiSub.textContent = '免跨縣折返・不趕路';
+      } else {
+        kpiDrive.textContent = '約 11.5 小時（充實）';
+        kpiDrive.className = 'text-sm font-semibold mt-0.5 text-[var(--warning)]';
+        kpiSub.textContent = '含 2/3 北上佐賀久留米';
+      }
+      selectedStopIdx = null;
+      renderDayTabs();
+      renderMap();
+      renderDayDetail();
+    }
+
+    function setMainTab(tab) {
+      currentMainTab = tab;
+      ['itinerary', 'alerts', 'tides', 'dining', 'checklist'].forEach(t => {
+        document.getElementById('tab-' + t).dataset.active = (t === tab);
+        document.getElementById('sec-' + t).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function setMapMode(mode) {
+      currentMapMode = mode;
+      document.getElementById('btn-map-day').dataset.active = (mode === 'day');
+      document.getElementById('btn-map-all').dataset.active = (mode === 'all');
+      renderMap();
+    }
+
+    function getDays() {
+      return DAYS_BASE.map((d, i) => i === 4 ? DAY5_PLANS[currentPlan] : d);
+    }
+
+    function renderDayTabs() {
+      const days = getDays();
+      const container = document.getElementById('day-tabs');
+      container.innerHTML = days.map((d, idx) => `
+        <button onclick="selectDay(${idx})" data-active="${idx === currentDayIndex}"
+          class="day-btn px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors flex flex-col items-start min-w-[92px]">
+          <span class="opacity-80">${d.date}</span>
+          <span class="mt-0.5">${d.short}${idx === 4 ? ' (' + currentPlan + ')' : ''}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectDay(idx) {
+      currentDayIndex = idx;
+      selectedStopIdx = null;
+      renderDayTabs();
+      renderMap();
+      renderDayDetail();
+    }
+
+    function selectStop(idx, scrollIntoView = false) {
+      selectedStopIdx = idx;
+      renderMap();
+      renderDayDetail();
+      if (scrollIntoView) {
+        const el = document.getElementById('stop-card-' + idx);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderMap() {
+      const days = getDays();
+      const activeDay = days[currentDayIndex];
+      const routeBtn = document.getElementById('gmaps-day-route-btn');
+      routeBtn.href = gmapsRouteUrl(activeDay.stops);
+      routeBtn.textContent = `🗺️ 在 Google Maps 開啟 ${activeDay.date} 完整路線 ↗`;
+
+      const titleEl = document.getElementById('map-title');
+      const container = document.getElementById('route-map-container');
+      const selBar = document.getElementById('map-selected-bar');
+
+      const W = 720, H = 310, PAD_X = 75, PAD_Y = 44;
+
+      // Determine coordinate bounds
+      let pts = [];
+      if (currentMapMode === 'day') {
+        titleEl.textContent = `📍 ${activeDay.date} 互動路線地圖（${activeDay.region}）`;
+        pts = activeDay.stops.map(s => ({ lat: s.lat, lng: s.lng }));
+      } else {
+        titleEl.textContent = `📍 全 6 天熊本總覽地圖（目前：方案 ${currentPlan}）`;
+        days.forEach(d => d.stops.forEach(s => pts.push({ lat: s.lat, lng: s.lng })));
+      }
+
+      let minLat = Math.min(...pts.map(p => p.lat));
+      let maxLat = Math.max(...pts.map(p => p.lat));
+      let minLng = Math.min(...pts.map(p => p.lng));
+      let maxLng = Math.max(...pts.map(p => p.lng));
+
+      // Add minimum span padding so close stops don't blow up
+      const latSpan = Math.max(maxLat - minLat, 0.08);
+      const lngSpan = Math.max(maxLng - minLng, 0.14);
+      const latPad = latSpan * 0.18;
+      const lngPad = lngSpan * 0.18;
+      minLat -= latPad; maxLat += latPad;
+      minLng -= lngPad; maxLng += lngPad;
+
+      // Aspect-preserving projection (cos(32.8°) ≈ 0.84)
+      const cosLat = 0.84;
+      const usableW = W - PAD_X * 2;
+      const usableH = H - PAD_Y * 2;
+      const scaleX = usableW / ((maxLng - minLng) * cosLat);
+      const scaleY = usableH / (maxLat - minLat);
+      const scale = Math.min(scaleX, scaleY);
+
+      const midLat = (minLat + maxLat) / 2;
+      const midLng = (minLng + maxLng) / 2;
+
+      function proj(lat, lng) {
+        const x = W / 2 + (lng - midLng) * cosLat * scale;
+        const y = H / 2 - (lat - midLat) * scale;
+        return { x, y };
+      }
+
+      // Geographic reference anchors (only draw if inside viewport)
+      const anchors = [
+        { name: '🌊 有明海', lat: 32.72, lng: 130.48, style: 'sea' },
+        { name: '🌋 阿蘇火山區', lat: 32.884, lng: 131.084, style: 'mtn' },
+        { name: '🏙️ 熊本市中心', lat: 32.803, lng: 130.708, style: 'city' },
+        { name: '✈️ 熊本空港', lat: 32.837, lng: 130.855, style: 'city' },
+        { name: '♨️ 小國溫泉區', lat: 33.145, lng: 131.07, style: 'mtn' }
+      ];
+
+      let bgSvg = `
+        <defs>
+          <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+          </marker>
+        </defs>
+        <!-- Subtle coordinate grid -->
+        <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="var(--border)" stroke-dasharray="4 4" opacity="0.5" />
+        <line x1="${W/2}" y1="0" x2="${W/2}" y2="${H}" stroke="var(--border)" stroke-dasharray="4 4" opacity="0.5" />
+        <!-- Compass -->
+        <g transform="translate(${W - 34}, 28)">
+          <circle cx="0" cy="0" r="14" fill="var(--card)" stroke="var(--border)" />
+          <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--muted-foreground)">N</text>
+        </g>
+      `;
+
+      anchors.forEach(a => {
+        const p = proj(a.lat, a.lng);
+        if (p.x > 35 && p.x < W - 45 && p.y > 22 && p.y < H - 18) {
+          bgSvg += `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" opacity="0.55">${a.name}</text>`;
+        }
+      });
+
+      let routesSvg = '';
+      let pinsSvg = '';
+
+      if (currentMapMode === 'day') {
+        const stops = activeDay.stops;
+        const projected = stops.map(s => proj(s.lat, s.lng));
+
+        // Draw route segments
+        for (let i = 0; i < projected.length - 1; i++) {
+          const a = projected[i], b = projected[i + 1];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 4) continue;
+          // Slightly curve so return segments don't overlap
+          const mx = (a.x + b.x) / 2 - dy * 0.10;
+          const my = (a.y + b.y) / 2 + dx * 0.10;
+          routesSvg += `<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow-primary)" opacity="0.85" />`;
+        }
+
+        // Compute simple label offsets to avoid overlaps
+        projected.forEach((p, idx) => {
+          const s = stops[idx];
+          const isSel = selectedStopIdx === idx;
+          let dyLabel = -16;
+          // Check if close to a previous pin
+          for (let j = 0; j < idx; j++) {
+            if (Math.hypot(p.x - projected[j].x, p.y - projected[j].y) < 42) {
+              dyLabel = (idx % 2 === 0) ? -22 : 26;
+            }
+          }
+          if (p.y + dyLabel < 20) dyLabel = 24;
+          if (p.y + dyLabel > H - 10) dyLabel = -18;
+
+          const labelAnchor = p.x > W - 110 ? 'end' : (p.x < 110 ? 'start' : 'middle');
+          const labelX = labelAnchor === 'end' ? p.x - 14 : (labelAnchor === 'start' ? p.x + 14 : p.x);
+
+          pinsSvg += `
+            <g class="cursor-pointer" onclick="selectStop(${idx}, true)">
+              ${isSel ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="17" fill="var(--primary)" opacity="0.22" />` : ''}
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 12 : 10.5}" fill="${s.alert ? 'var(--warning)' : 'var(--primary)'}" stroke="var(--card)" stroke-width="2" />
+              <text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary-foreground)">${idx + 1}</text>
+              <text x="${labelX.toFixed(1)}" y="${(p.y + dyLabel).toFixed(1)}" text-anchor="${labelAnchor}" font-size="12" font-weight="${isSel ? 'bold' : '600'}" fill="var(--foreground)" stroke="var(--background)" stroke-width="3" paint-order="stroke">${s.shortName}</text>
+            </g>
+          `;
+        });
+
+        // Show selected stop quick bar
+        if (selectedStopIdx !== null && stops[selectedStopIdx]) {
+          const st = stops[selectedStopIdx];
+          selBar.classList.remove('hidden');
+          selBar.innerHTML = `
+            <div class="min-w-0">
+              <span class="font-bold text-[var(--primary)]">#${selectedStopIdx + 1} ${st.name}</span>
+              <span class="text-[var(--muted-foreground)] ml-2">${st.time}</span>
+            </div>
+            <a href="${gmapsPlaceUrl(st.mapQuery)}" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 no-underline">
+              📍 在 Google Maps 查看此點 ↗
+            </a>
+          `;
+        } else {
+          selBar.classList.add('hidden');
+        }
+      } else {
+        // ALL 6 DAYS OVERVIEW MODE
+        selBar.classList.add('hidden');
+        days.forEach((d, dIdx) => {
+          const color = DAY_COLORS[dIdx % DAY_COLORS.length];
+          const isCur = dIdx === currentDayIndex;
+          const projs = d.stops.map(s => proj(s.lat, s.lng));
+          const pathD = projs.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+          routesSvg += `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${isCur ? 3.5 : 2}" opacity="${isCur ? 1 : 0.5}" class="cursor-pointer" onclick="selectDay(${dIdx})" />`;
+          projs.forEach((p, sIdx) => {
+            pinsSvg += `
+              <g class="cursor-pointer" onclick="selectDay(${dIdx}); setMapMode('day');">
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isCur ? 6 : 4.5}" fill="${color}" stroke="var(--card)" stroke-width="1.5" opacity="${isCur ? 1 : 0.75}" />
+              </g>
+            `;
+          });
+        });
+
+        // Legend at bottom of overview map
+        let legendItems = days.map((d, idx) => {
+          const x = 16 + idx * 116;
+          return `
+            <g transform="translate(${x}, ${H - 12})" class="cursor-pointer" onclick="selectDay(${idx})">
+              <circle cx="5" cy="-4" r="5" fill="${DAY_COLORS[idx]}" />
+              <text x="14" y="0" font-size="12" font-weight="${idx === currentDayIndex ? 'bold' : 'normal'}" fill="var(--foreground)">${d.date.split(' ')[0]} ${d.short}</text>
+            </g>
+          `;
+        }).join('');
+        pinsSvg += legendItems;
+      }
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[540px] h-auto select-none" role="img" aria-label="熊本每日自駕路線互動地圖">
+          ${bgSvg}
+          ${routesSvg}
+          ${pinsSvg}
+        </svg>
+      `;
+    }
+
+    function renderDayDetail() {
+      const day = getDays()[currentDayIndex];
+      const container = document.getElementById('day-detail');
+      container.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded-md font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${day.date}</span>
+                <span class="text-[var(--muted-foreground)]">📍 ${day.region}</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-bold">${day.title}</h2>
+            </div>
+            <div class="text-xs space-y-1 sm:text-right shrink-0">
+              <div class="text-[var(--foreground)] font-medium">🚗 預估車程：${day.drive}</div>
+              <div class="text-[var(--muted-foreground)]">🏨 住宿：${day.hotel}</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 text-xs leading-relaxed">
+            <span class="font-bold text-[var(--primary)]">💡 優化重點：</span>${day.tip}
+          </div>
+
+          <div class="space-y-3">
+            ${day.stops.map((s, idx) => `
+              <div id="stop-card-${idx}" data-selected="${selectedStopIdx === idx}" onclick="selectStop(${idx}, false)"
+                class="stop-card flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-start bg-[var(--background)] border ${s.alert ? 'border-[var(--warning)]' : 'border-[var(--border)]'} rounded-xl p-3.5 cursor-pointer transition-colors">
+                <div class="flex items-center gap-2 shrink-0 sm:w-28">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${s.alert ? 'bg-[var(--warning)]' : 'bg-[var(--primary)]'} text-[var(--primary-foreground)]">${idx + 1}</span>
+                  <span class="text-xs font-mono font-semibold text-[var(--primary)]">${s.time}</span>
+                </div>
+                <div class="min-w-0 flex-1 space-y-1 w-full">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-bold text-[var(--foreground)]">${s.name}</span>
+                      <span class="text-xs px-2 py-0.5 rounded-full ${s.alert ? 'bg-[var(--warning)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${s.tag}</span>
+                    </div>
+                    <a href="${gmapsPlaceUrl(s.mapQuery)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                      class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--link)] hover:border-[var(--primary)] no-underline">
+                      📍 Google Maps ↗
+                    </a>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${s.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClosedDays() {
+      const tbody = document.getElementById('closed-day-tbody');
+      tbody.innerHTML = CLOSED_DAYS_DATA.map(row => `
+        <tr>
+          <td class="py-2.5 px-2 font-semibold">${row.name}</td>
+          <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${row.rule}</td>
+          <td class="py-2.5 px-2 font-medium whitespace-nowrap">${row.day}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${row.ok ? 'bg-[var(--secondary)] text-[var(--success)]' : 'bg-[var(--secondary)] text-[var(--warning)]'}">
+              ${row.ok ? '✓ 已避雷' : '⚠️ 行前確認'}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderDining() {
+      const areas = ['全部', '大津・小國', '阿蘇', '熊本市區', '菊陽・光の森', '跨縣・方案B'];
+      document.getElementById('dining-filters').innerHTML = areas.map(a => `
+        <button onclick="setDiningFilter('${a}')" data-active="${a === currentDiningFilter}"
+          class="filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer transition-colors">
+          ${a}
+        </button>
+      `).join('');
+
+      const list = currentDiningFilter === '全部'
+        ? DINING_DATA
+        : DINING_DATA.filter(d => d.area === currentDiningFilter);
+
+      document.getElementById('dining-grid').innerHTML = list.map(d => `
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm">${d.name}</div>
+            <span class="shrink-0 text-xs px-2 py-0.5 rounded-full font-semibold ${d.role === '主選' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">
+              ${d.role}
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <div class="flex flex-wrap gap-2">
+              <span>📅 ${d.day}</span>
+              <span>📍 ${d.area}</span>
+              <span>📞 ${d.tel}</span>
+            </div>
+            <a href="${gmapsPlaceUrl(d.mapQuery)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--link)] hover:border-[var(--primary)] no-underline">
+              📍 Google Maps ↗
+            </a>
+          </div>
+          <p class="text-xs text-[var(--foreground)] leading-relaxed pt-0.5">${d.note}</p>
+        </div>
+      `).join('');
+    }
+
+    function setDiningFilter(area) {
+      currentDiningFilter = area;
+      renderDining();
+    }
+
+    function getCheckedMap() {
+      try { return JSON.parse(localStorage.getItem('kumamoto_2027_checks') || '{}'); }
+      catch { return {}; }
+    }
+
+    function toggleCheck(id) {
+      const map = getCheckedMap();
+      map[id] = !map[id];
+      try { localStorage.setItem('kumamoto_2027_checks', JSON.stringify(map)); } catch {}
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const map = getCheckedMap();
+      let done = 0;
+      const container = document.getElementById('checklist-items');
+      container.innerHTML = CHECKLIST_DATA.map(item => {
+        const checked = !!map[item.id];
+        if (checked) done++;
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)] transition-colors">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')"
+              class="mt-0.5 w-4 h-4 accent-[var(--primary)] cursor-pointer shrink-0" />
+            <div class="text-xs leading-relaxed flex-1 ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">
+              <span class="inline-block mr-1.5 px-1.5 py-0.5 rounded font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${item.priority}</span>
+              ${item.text}
+            </div>
+          </label>
+        `;
+      }).join('');
+      const total = CHECKLIST_DATA.length;
+      document.getElementById('checklist-progress').textContent = `${done} / ${total} 完成`;
+      document.getElementById('checklist-bar').style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = isDark ? '☀️ 淺色模式' : '🌙 深色模式';
+    }
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      try { localStorage.setItem('kumamoto_2027_theme', isDark ? 'dark' : 'light'); } catch {}
+    }
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('kumamoto_2027_theme'); } catch {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved ? saved === 'dark' : prefersDark);
+    })();
+
+    // Init
+    renderDayTabs();
+    renderMap();
+    renderDayDetail();
+    renderClosedDays();
+    renderDining();
+    renderChecklist();
+  </script>
+</body>
+</html>
